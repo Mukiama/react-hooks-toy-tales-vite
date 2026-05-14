@@ -1,6 +1,6 @@
 import React from "react";
 
-function ToyCard({id, name, image, likes, deleteToy}) {
+function ToyCard({id, name, image, likes, deleteToy, updateToy}) {
 
   const handleDelete =()=> {
     fetch(`http://localhost:3001/toys/${id}`, {
@@ -9,6 +9,22 @@ function ToyCard({id, name, image, likes, deleteToy}) {
     .then(r=>{
       if (!r.ok) {throw new Error("Delete failed")}
       deleteToy(id)
+    })
+    .catch(error => console.log(error.message))
+  }
+
+  const handleLikes=() => {
+    fetch(`http://localhost:3001/toys/${id}`, {
+      method: "PATCH", 
+      headers: {"Content-Type": "application/json"},
+      body:JSON.stringify({likes:likes + 1})
+    })
+   .then(r=> {
+    if (!r.ok) {throw new Error ("like failed")}
+     return r.json()
+   })
+    .then(updatedToy =>{
+      updateToy(updatedToy)
     })
     .catch(error => console.log(error.message))
   }
@@ -21,7 +37,7 @@ function ToyCard({id, name, image, likes, deleteToy}) {
         className="toy-avatar"
       />
       <p>{likes} Likes </p>
-      <button className="like-btn">Like {"<3"}</button>
+      <button onClick= {handleLikes} className="like-btn">Like {"<3"}</button>
       <button onClick= {handleDelete} className="del-btn">Donate to GoodWill</button>
     </div>
   );

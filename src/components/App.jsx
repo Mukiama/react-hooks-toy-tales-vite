@@ -26,6 +26,10 @@ function App() {
  const addToy =newToy =>setToys(previousToys =>[...previousToys, newToy])
 
  const deleteToy=deletedToyId => setToys(previousToys=> previousToys.filter(toy=> toy.id !==deletedToyId))
+
+ const updateToy= updatedToy=> setToys(previousToys =>previousToys.map(toy =>
+    toy.id === updatedToy.id ? updatedToy: toy
+ ))
   return (
     <>
       <Header />
@@ -33,7 +37,8 @@ function App() {
       <div className="buttonContainer">
         <button onClick={handleClick}>Add a Toy</button>
       </div>
-      <ToyContainer toys={toys} deleteToy={deleteToy}/>
+      <ToyContainer toys={toys} deleteToy={deleteToy}
+      updateToy={updateToy}/>
     </>
   );
 }
