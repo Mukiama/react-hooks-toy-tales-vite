@@ -24,6 +24,8 @@ function App() {
     setShowForm((showForm) => !showForm);
   }
  const addToy =newToy =>setToys(previousToys =>[...previousToys, newToy])
+
+ const deleteToy=deletedToyId => setToys(previousToys=> previousToys.filter(toy=> toy.id !==deletedToyId))
   return (
     <>
       <Header />
@@ -31,7 +33,7 @@ function App() {
       <div className="buttonContainer">
         <button onClick={handleClick}>Add a Toy</button>
       </div>
-      <ToyContainer toys={toys}/>
+      <ToyContainer toys={toys} deleteToy={deleteToy}/>
     </>
   );
 }
